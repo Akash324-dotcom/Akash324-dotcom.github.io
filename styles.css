@@ -1504,3 +1504,30 @@ textarea:focus-visible {
 .heroProof { margin-top: 28px; margin-bottom: 56px; }
 .heroProof span { max-width: none; }
 @media (max-width: 700px) { .heroProof { margin-bottom: 70px; } .heroProof span { max-width: 14ch; } }
+
+/* Hero proof strip v2: project count + fields */
+.heroProof { max-width: 1040px; gap: 0; align-items: flex-start; }
+.heroProof li { padding: 0 24px; max-width: 280px; }
+.heroProof li.proofTotal { padding-left: 0; max-width: none; }
+.heroProof li.proofTotal strong { font-size: clamp(2.4rem, 4vw, 3.4rem); }
+.heroProof li b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+}
+.heroProof li:not(.proofTotal) span {
+    font-family: inherit;
+    font-size: 0.82rem;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+@media (max-width: 900px) {
+    .heroProof { flex-direction: column; gap: 14px; }
+    .heroProof li { border-left: 0; padding: 0; max-width: none; }
+    .heroProof { margin-bottom: 80px; }
+}
