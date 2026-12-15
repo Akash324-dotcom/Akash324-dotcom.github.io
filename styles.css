@@ -1420,3 +1420,87 @@ textarea:focus-visible {
     .projCard:not(:has(.caseList)) { align-self: flex-start; }
     .projCard:not(:has(.caseList)) .projCardBody .chipRow { margin-top: 16px; }
 }
+
+
+/* ---------- Design pass: hero proof strip, live badge, card spotlight ---------- */
+.heroProof {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 40px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+}
+.heroProof li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 28px;
+    border-left: 1px solid var(--border);
+}
+.heroProof li:first-child { padding-left: 0; border-left: 0; }
+.heroProof strong {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+}
+.heroProof span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    max-width: 18ch;
+    line-height: 1.4;
+}
+@media (max-width: 700px) {
+    .heroProof { gap: 16px 0; }
+    .heroProof li { padding: 0 16px; }
+    .heroProof li:first-child { padding-left: 0; }
+}
+
+.liveBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 10px;
+    padding: 3px 10px 3px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.liveBadge .pulseDot { width: 6px; height: 6px; }
+.liveBadge .pulseDot::after { inset: -4px; }
+
+.projCard, .resumeChip { --mx: 50%; --my: 0%; }
+.projCard::before,
+.resumeChip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(217, 255, 75, 0.10), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.projCard:hover::before,
+.resumeChip:hover::before { opacity: 1; }
+.resumeChip { position: relative; overflow: hidden; }
+.projCard { transition: border-color 0.3s ease, transform 0.3s ease; }
+.projCard:hover { border-color: rgba(217, 255, 75, 0.45); transform: translateY(-4px); }
+.projCardFeatured { border-color: rgba(217, 255, 75, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+    .projCard:hover { transform: none; }
+}
+
+.scrollCue { left: auto; right: 32px; }
+.heroProof { margin-top: 28px; margin-bottom: 56px; }
+.heroProof span { max-width: none; }
+@media (max-width: 700px) { .heroProof { margin-bottom: 70px; } .heroProof span { max-width: 14ch; } }
