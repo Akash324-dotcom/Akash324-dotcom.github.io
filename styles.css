@@ -797,7 +797,7 @@ header {
 /* ---------- Projects — horizontal scroll gallery ---------- */
 .horizontalProjects {
     position: relative;
-    height: 380vh;
+    height: 430vh;
     scroll-margin-top: 90px;
 }
 
