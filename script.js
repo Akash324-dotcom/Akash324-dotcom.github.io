@@ -371,6 +371,12 @@ if (form) {
         if (name && email && message) {
             const templateParams = { name, email, message };
 
+            if (!window.emailjs) {
+                formMessage.style.color = '#f472b6';
+                formMessage.textContent = 'The message service did not load. Please email akashmaitycad@gmail.com directly.';
+                return;
+            }
+
             emailjs.send('service_a4u7y3q', 'template_xf34a4r', templateParams)
                 .then(() => {
                     formMessage.style.color = '#d9ff4b';

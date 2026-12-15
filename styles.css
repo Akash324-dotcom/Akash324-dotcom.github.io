@@ -797,7 +797,7 @@ header {
 /* ---------- Projects — horizontal scroll gallery ---------- */
 .horizontalProjects {
     position: relative;
-    height: 430vh;
+    height: 540vh;
     scroll-margin-top: 90px;
 }
 
@@ -1341,4 +1341,82 @@ footer a {
         right: 16px;
         bottom: 16px;
     }
+}
+
+
+/* ---------- Audit fixes: overflow, focus, case-study cards, skip link ---------- */
+/* (viewport already clips horizontal overflow via body) */
+
+.skipLink {
+    position: fixed;
+    left: 16px;
+    top: -60px;
+    z-index: 10000;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #07080a;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+.skipLink:focus { top: 16px; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.caseList { margin: 0 0 4px; }
+.caseList > div { margin-bottom: 11px; }
+.caseList dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+}
+.caseList dd {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+.caseList dd strong { color: var(--text); }
+
+.projCard { display: flex; flex-direction: column; }
+.projCardBody { display: flex; flex-direction: column; flex: 1; }
+.projCardBody .chipRow { margin-top: auto; padding-top: 16px; }
+
+.contactNote {
+    color: var(--text-dim);
+    margin: -6px 0 28px;
+    max-width: 52ch;
+}
+
+/* Keep case-study cards within one screen on desktop */
+@media (min-width: 901px) {
+    .hzSticky { padding-top: 76px; padding-bottom: 12px; }
+    .hzHead { margin-bottom: 16px; }
+    .hzHead .sectionTitle { font-size: clamp(2rem, 4vw, 3rem); }
+    .projCard { width: min(470px, 82vw); padding: 26px 26px; }
+    .caseList > div { margin-bottom: 8px; }
+    .caseList dd { font-size: 0.84rem; line-height: 1.5; }
+    .projCardBody h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .projLinks { margin-top: 8px; }
+    .projCardBody .chipRow { padding-top: 12px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+    .caseList dd { font-size: 0.8rem; line-height: 1.45; }
+    .projCard { padding: 22px 24px; }
+}
+
+/* Short cards (no case-study list) size to their content instead of stretching */
+@media (min-width: 901px) {
+    .projCard:not(:has(.caseList)) { align-self: flex-start; }
+    .projCard:not(:has(.caseList)) .projCardBody .chipRow { margin-top: 16px; }
 }
